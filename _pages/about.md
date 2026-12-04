@@ -6,7 +6,7 @@ subtitle: Associate Professor of Computer Science at <a href="https://unicamillu
 
 profile:
   align: right
-  image: prof_pic.jpg
+  image: prof_pic.png
   image_circular: false
   more_info: >
     <p>Rome, Italy</p>
