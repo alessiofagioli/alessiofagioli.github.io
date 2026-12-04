@@ -97,8 +97,13 @@ jobs:
           pip3 install --upgrade nbconvert
           export JEKYLL_ENV=production
           bundle exec jekyll build --verbose --trace
-          echo "Checking generated website:"
-          ls -lah _site/
+          echo "Checking homepage source:"
+          ls -lab _pages/
+          head -n 30 _pages/about.md
+          echo "Checking generated pages:"
+          find _site/_pages -type f
+          echo "Checking homepage file encoding:"
+          xxd -l 64 _pages/about.md
           test -f _site/index.html
       - name: Purge unused CSS 🧹
         run: |
