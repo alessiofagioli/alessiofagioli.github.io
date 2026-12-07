@@ -13,7 +13,7 @@ profile:
     <p>alessio.fagioli@unicamillus.org</p>
 
 selected_papers: false
-social: false
+social: true
 
 announcements:
   enabled: false
