@@ -1,65 +1,35 @@
+
 ---
 layout: page
-title: projects
-permalink: /projects/
-description: A growing collection of your cool projects.
+title: research
+permalink: /research/
+description: Research interests and scientific activities.
 nav: true
-nav_order: 3
-display_categories: [work, fun]
-horizontal: false
+nav_order: 2
 ---
 
-<!-- pages/projects.md -->
-<div class="projects">
-{% if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
-  {% assign categorized_projects = site.projects | where: "category", category %}
-  {% assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-  {% endfor %}
+My research focuses on the development of artificial intelligence methodologies, combining insights from computer science, neuroscience and other scientific disciplines.
 
-{% else %}
+## Neuroscience-inspired artificial intelligence
 
-<!-- Display projects without categories -->
+Investigating how biological mechanisms underlying human perception and cognition can inform the design of artificial neural architectures, with particular emphasis on visual processing, attention mechanisms and knowledge-driven learning.
 
-{% assign sorted_projects = site.projects | sort: "importance" %}
+## Medical image analysis and healthcare
 
-  <!-- Generate cards for each project -->
+Developing machine learning and deep learning methodologies for biomedical image analysis, computer-assisted diagnosis, image segmentation and multimodal clinical data processing.
 
-{% if page.horizontal %}
+## Computer vision and human behaviour
 
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-{% endif %}
-</div>
+Exploring computational approaches to visual perception, human pose estimation, action recognition, affect recognition and human behaviour understanding.
+
+## Multimodal learning and data fusion
+
+Investigating methods for integrating heterogeneous sources of information, including visual, physiological and clinical data, to develop more effective artificial intelligence systems.
+
+---
+
+## Research collaborations
+
+I welcome interdisciplinary collaborations with researchers in computer science, neuroscience, medicine and related disciplines.
+
+Prospective students interested in pursuing research in these areas are encouraged to contact me by email.
