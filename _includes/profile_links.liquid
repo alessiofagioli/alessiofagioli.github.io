@@ -1,5 +1,12 @@
 {% assign profiles = site.data.socials %}
 <ul class="profile-links" role="list" aria-label="Profile links">
+  {% if profiles.email %}
+    <li>
+      <a href="mailto:{{ profiles.email | escape }}" aria-label="Email" title="Email">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      </a>
+    </li>
+  {% endif %}
   {% if profiles.github_username %}
     <li>
       <a href="https://github.com/{{ profiles.github_username | url_encode }}" aria-label="GitHub" title="GitHub">
@@ -29,20 +36,6 @@
     <li>
       <a href="https://www.linkedin.com/in/{{ profiles.linkedin_username | url_encode }}" aria-label="LinkedIn" title="LinkedIn">
         <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-      </a>
-    </li>
-  {% endif %}
-  {% if profiles.dblp_url %}
-    <li>
-      <a href="{{ profiles.dblp_url | escape }}" aria-label="DBLP" title="DBLP">
-        <i class="ai ai-dblp" aria-hidden="true"></i>
-      </a>
-    </li>
-  {% endif %}
-  {% if profiles.iris.url %}
-    <li>
-      <a href="{{ profiles.iris.url | escape }}" aria-label="{{ profiles.iris.title | escape }}" title="{{ profiles.iris.title | escape }}">
-        <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
       </a>
     </li>
   {% endif %}

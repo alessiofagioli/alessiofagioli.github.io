@@ -116,23 +116,43 @@ test("opens a publication permalink and still supports shared searches", async (
   await expect(entry).toBeInViewport();
 });
 
-test("shows the named portrait, email, and all six profile links", async ({ page, isMobile }) => {
+test("shows one publication year on each venue line", async ({ page }) => {
+  await page.goto("/publications/");
+  const dates = await page.locator("ol.bibliography").evaluateAll((lists) =>
+    lists.flatMap((list) =>
+      Array.from(list.children, (entry) => ({
+        year: list.previousElementSibling.textContent.trim(),
+        venue: entry.querySelector(".periodical").textContent,
+      }))
+    )
+  );
+  expect(dates.length).toBeGreaterThan(0);
+  for (const { year, venue } of dates) {
+    expect(venue.match(/\b(?:19|20)[0-9]{2}\b/g), venue).toEqual([year]);
+  }
+  await expect(page.locator("#fagioli2025human-based .periodical").first()).toContainText("ECCV Workshops");
+  await page.getByRole("searchbox", { name: "Filter publications" }).fill("2024");
+  await expect(page.locator("h2.bibliography:visible")).toHaveText("2024");
+});
+
+test("shows the named portrait and puts email first in the profile icons", async ({ page, isMobile }) => {
   await page.goto("/");
   const portrait = page.getByRole("img", { name: "Alessio Fagioli", exact: true });
   await expect(portrait).toBeVisible();
   expect(await portrait.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   if (isMobile) expect((await portrait.boundingBox()).width).toBeLessThanOrEqual(240);
-  await expect(page.getByRole("link", { name: "alessio.fagioli@unicamillus.org" })).toHaveAttribute("href", "mailto:alessio.fagioli@unicamillus.org");
-
   const profiles = page.getByRole("list", { name: "Profile links" });
-  for (const [name, url] of [
+  const expectedLinks = [
+    ["Email", "mailto:alessio.fagioli@unicamillus.org"],
     ["GitHub", "https://github.com/alessiofagioli"],
     ["ORCID", "https://orcid.org/0000-0002-8111-9120"],
     ["Google Scholar", "https://scholar.google.com/citations?user=qdK5F9cAAAAJ"],
     ["LinkedIn", "https://www.linkedin.com/in/alessiofagioli"],
-    ["DBLP", "https://dblp.org/pid/143/4807-1.html"],
-    ["Institutional research repository", "https://unicamillus.iris.cineca.it/cris/rp/rp00721"],
-  ]) {
-    await expect(profiles.getByRole("link", { name, exact: true })).toHaveAttribute("href", url);
+  ];
+  const links = profiles.getByRole("link");
+  await expect(links).toHaveCount(expectedLinks.length);
+  for (const [index, [name, url]] of expectedLinks.entries()) {
+    await expect(links.nth(index)).toHaveAccessibleName(name);
+    await expect(links.nth(index)).toHaveAttribute("href", url);
   }
 });

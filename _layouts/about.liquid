@@ -31,14 +31,7 @@ layout: default
               alt=profile_image_alt cache_bust=true
             %}
           {% endif %}
-          <div class="more-info">
-            {{ page.profile.more_info }}
-            {% if page.social and site.data.socials.email %}
-              <p>
-                <a href="mailto:{{ site.data.socials.email | escape }}">{{ site.data.socials.email | escape }}</a>
-              </p>
-            {% endif %}
-          </div>
+          <div class="more-info">{{ page.profile.more_info }}</div>
           {% if page.social %}{% include profile_links.liquid %}{% endif %}
         </aside>
       {% endif %}

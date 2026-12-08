@@ -1,0 +1,10 @@
+{%- assign entrymonth = '' -%}
+{%- if proceedings contains entry.type and entry.booktitle -%}
+  {%- assign venue_without_year = entry.booktitle
+    | regex_replace: '\b(?:19|20)[0-9]{2}\b', ''
+    | regex_replace: '\s+', ' '
+    | regex_replace: '\s+,', ','
+    | strip
+  -%}
+  {%- assign entrytype = entrytype | replace_first: entry.booktitle, venue_without_year -%}
+{%- endif -%}
