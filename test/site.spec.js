@@ -13,8 +13,12 @@ test("navigates through every academic page", async ({ page }) => {
   const nav = page.locator("#navbar");
   const toggle = nav.getByRole("button", { name: "Toggle navigation" });
   for (const [index, current] of pages.entries()) {
+    await page.waitForLoadState("domcontentloaded");
     await expect(page.getByRole("heading", { name: current.heading, level: 1 })).toBeVisible();
-    if (await toggle.isVisible()) await toggle.click();
+    if (await toggle.isVisible()) {
+      await toggle.click();
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    }
     await expect(nav.locator(".nav-link[href]")).toHaveCount(pages.length);
     await expect(nav.locator(".nav-item.active a")).toHaveAttribute("href", current.path);
     const next = pages[(index + 1) % pages.length];
