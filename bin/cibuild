@@ -1,1 +1,14 @@
-bundle exec jekyll build
+#!/usr/bin/env bash
+set -euo pipefail
+
+ruby -e 'ARGV.each { |path| abort "#{path}: YAML front matter must begin on line 1" unless File.open(path, "rb", &:gets)&.match?(/\A---\r?\n\z/) }' _pages/*.md robots.txt
+
+export JEKYLL_ENV=production
+bundle exec jekyll build --strict_front_matter
+test -f _site/index.html
+for page in research publications teaching service; do
+  test -s "_site/$page/index.html" || { echo "Missing generated page for /$page/"; exit 1; }
+done
+test -s _site/404.html
+test -s _site/sitemap.xml
+test ! -e _site/_pages

@@ -23,12 +23,10 @@ jobs:
         with:
           node-version: "24"
       - name: Build the site
-        env:
-          JEKYLL_ENV: production
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
-          bundle exec jekyll build --strict_front_matter
+          bash bin/cibuild
       - uses: browser-actions/setup-chrome@v1
         id: chrome
         with:

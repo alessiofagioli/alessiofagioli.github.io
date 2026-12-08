@@ -17,4 +17,15 @@ bundle install
 bundle exec jekyll serve --strict_front_matter
 ```
 
-GitHub Actions verifies the production build on pull requests and publishes changes from `main` to `gh-pages`. The GitHub Pages source is the root of `gh-pages`.
+To run the same production checks as GitHub Actions, use:
+
+```sh
+npm ci
+npx playwright install chromium
+bash bin/cibuild
+npm run test:site
+```
+
+The browser tests serve the generated `_site` directory and cover desktop, phone, and tablet layouts. Set `SITE_TEST_URL` to check an already running preview or the published site.
+
+GitHub Actions runs the production build and browser tests on pull requests and publishes changes from `main` to `gh-pages`. The GitHub Pages source is the root of `gh-pages`.

@@ -33,21 +33,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
-      - name: Verify page front matter
-        run: |
-          ruby -e 'ARGV.each { |path| abort "#{path}: YAML front matter must begin on line 1" unless File.open(path, "rb", &:gets)&.match?(/\A---\r?\n\z/) }' _pages/*.md robots.txt
       - name: Build and verify the site
-        env:
-          JEKYLL_ENV: production
+        run: bash bin/cibuild
+      - name: Install browser test dependencies
         run: |
-          bundle exec jekyll build --strict_front_matter
-          test -f _site/index.html
-          for page in research publications teaching service; do
-            test -s "_site/$page/index.html" || { echo "Missing generated page for /$page/"; exit 1; }
-          done
-          test -s _site/404.html
-          test -s _site/sitemap.xml
-          test ! -e _site/_pages
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Test desktop and mobile
+        run: npm run test:site
       - name: Upload the generated site
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v7

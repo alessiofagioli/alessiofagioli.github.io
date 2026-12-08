@@ -1,0 +1,28 @@
+{% assign profiles = site.data.socials %}
+{% if profiles.email %}
+  <p>
+    <a href="mailto:{{ profiles.email | escape }}">{{ profiles.email | escape }}</a>
+  </p>
+{% endif %}
+<ul class="profile-links" aria-label="Profile links">
+  {% if profiles.github_username %}
+    <li><a href="https://github.com/{{ profiles.github_username | url_encode }}">GitHub</a></li>
+  {% endif %}
+  {% if profiles.orcid_id %}
+    <li><a href="https://orcid.org/{{ profiles.orcid_id | url_encode }}">ORCID</a></li>
+  {% endif %}
+  {% if profiles.scholar_userid %}
+    <li><a href="https://scholar.google.com/citations?user={{ profiles.scholar_userid | url_encode }}">Google Scholar</a></li>
+  {% endif %}
+  {% if profiles.linkedin_username %}
+    <li><a href="https://www.linkedin.com/in/{{ profiles.linkedin_username | url_encode }}">LinkedIn</a></li>
+  {% endif %}
+  {% if profiles.dblp_url %}
+    <li><a href="{{ profiles.dblp_url | escape }}">DBLP</a></li>
+  {% endif %}
+  {% if profiles.iris.url %}
+    <li>
+      <a href="{{ profiles.iris.url | escape }}">{{ profiles.iris.title | escape }}</a>
+    </li>
+  {% endif %}
+</ul>

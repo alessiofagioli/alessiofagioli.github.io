@@ -2,15 +2,15 @@
 layout: about
 title: About
 permalink: /
-subtitle: Associate Professor of Computer Science (INFO-01/A) at <a href="https://unicamillus.org/en/">UniCamillus</a>
+subtitle: Associate Professor of Computer Science (<span class="discipline-code">INFO-01/A</span>) at <a href="https://unicamillus.org/en/">UniCamillus</a>
 
 profile:
   align: right
   image: prof_pic.png
+  image_alt: Alessio Fagioli
   image_circular: false
   more_info: >
     <p>Rome, Italy</p>
-    <p><a href="mailto:alessio.fagioli@unicamillus.org">alessio.fagioli@unicamillus.org</a></p>
 
 selected_papers: false
 social: true
