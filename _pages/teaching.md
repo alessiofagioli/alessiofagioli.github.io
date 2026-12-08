@@ -1,6 +1,6 @@
 ---
 layout: page
-title: teaching
+title: Teaching
 permalink: /teaching/
 description: Teaching activities and student supervision.
 nav: true
@@ -22,8 +22,6 @@ Saint Camillus International University of Health Sciences, Rome, Italy.
 
 - Computer Science / Information Technology
 - [Degree programme and study plan](https://unicamillus.org/en/dentistry-study-plan/)
-
----
 
 ## Teaching philosophy
 

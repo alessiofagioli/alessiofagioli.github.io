@@ -1,6 +1,6 @@
 ---
 layout: page
-title: research
+title: Research
 permalink: /research/
 description: Research interests and scientific activities.
 nav: true
@@ -24,8 +24,6 @@ Exploring computational approaches to visual perception, human pose estimation, 
 ## Multimodal learning and data fusion
 
 Investigating methods for integrating heterogeneous sources of information, including visual, physiological and clinical data, to develop more effective artificial intelligence systems.
-
----
 
 ## Research collaborations
 

@@ -1,8 +1,8 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
-subtitle: Associate Professor of Computer Science at <a href="https://unicamillus.org/en/">UniCamillus</a>
+subtitle: Associate Professor of Computer Science (INFO-01/A) at <a href="https://unicamillus.org/en/">UniCamillus</a>
 
 profile:
   align: right
@@ -10,20 +10,16 @@ profile:
   image_circular: false
   more_info: >
     <p>Rome, Italy</p>
-    <p>alessio.fagioli@unicamillus.org</p>
+    <p><a href="mailto:alessio.fagioli@unicamillus.org">alessio.fagioli@unicamillus.org</a></p>
 
 selected_papers: false
 social: true
 
 announcements:
   enabled: false
-  scrollable: true
-  limit: 5
 
 latest_posts:
   enabled: false
-  scrollable: true
-  limit: 3
 ---
 
 I am an Associate Professor of Computer Science at UniCamillus – Saint Camillus International University of Health Sciences in Rome, Italy.
@@ -32,9 +28,9 @@ My research focuses on artificial intelligence, with particular emphasis on mach
 
 My work combines methodological research with interdisciplinary applications, particularly in medicine and healthcare.
 
-I obtained my Ph.D. in Computer Science with honours from Sapienza University of Rome, with a doctoral thesis entitled *Towards Human-like Neural Networks: A Neuroscience Approach*.
+I obtained my Ph.D. in Computer Science with honours from Sapienza University of Rome, with a doctoral thesis entitled _Towards Human-like Neural Networks: A Neuroscience Approach_.
 
-### Research interests
+## Research interests
 
 - Artificial intelligence and deep learning
 - Neuroscience-inspired neural architectures
@@ -43,7 +39,7 @@ I obtained my Ph.D. in Computer Science with honours from Sapienza University of
 - Multimodal learning and data fusion
 - Human behaviour understanding
 
-### Research and collaboration
+## Research and collaboration
 
 I am interested in interdisciplinary research collaborations that bring together computer science, neuroscience, medicine and the life sciences.
 

@@ -1,6 +1,6 @@
 ---
 layout: page
-title: academic service
+title: Academic service
 permalink: /service/
 description: Scientific and academic activities.
 nav: true

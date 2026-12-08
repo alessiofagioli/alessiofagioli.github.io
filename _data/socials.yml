@@ -1,15 +1,12 @@
-# this file contains the social media links and usernames of the author
-# the socials will be displayed in the order they are defined here
-# for more information, please refer to the documentation of jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
-#cv_pdf: /assets/pdf/example_pdf.pdf # path to your CV PDF file
-
+# Links are displayed in this order by jekyll-socials.
 email: alessio.fagioli@unicamillus.org
 github_username: alessiofagioli
-orcid_id: 0000-0002-8111-9120
-linkedin_username: alessiofagioli
+orcid_id: "0000-0002-8111-9120"
 scholar_userid: qdK5F9cAAAAJ
+linkedin_username: alessiofagioli
+dblp_url: https://dblp.org/pid/143/4807-1.html
 
 iris:
-  logo: https://unicamillus.org/favicon.ico
-  title: Institutional Research Repository
+  logo: fa-solid fa-building-columns
+  title: Institutional research repository
   url: https://unicamillus.iris.cineca.it/cris/rp/rp00721
