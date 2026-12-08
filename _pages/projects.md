@@ -5,7 +5,7 @@ title: research
 permalink: /research/
 description: Research interests and scientific activities.
 nav: true
-nav_order: 2
+nav_order: 1
 ---
 
 My research focuses on the development of artificial intelligence methodologies, combining insights from computer science, neuroscience and other scientific disciplines.
