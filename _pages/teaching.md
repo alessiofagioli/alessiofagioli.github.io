@@ -5,13 +5,12 @@ title: teaching
 permalink: /teaching/
 description: Teaching activities and student supervision.
 nav: true
-nav_order: 4
+nav_order: 3
 ---
 
 ## UniCamillus
 
-Saint Camillus International University of Health Sciences,
-Rome, Italy.
+Saint Camillus International University of Health Sciences, Rome, Italy.
 
 ### Academic year 2026/2027
 
@@ -24,6 +23,8 @@ Rome, Italy.
 
 - Computer Science / Information Technology
 - [Degree programme and study plan](https://unicamillus.org/en/dentistry-study-plan/)
+
+---
 
 ## Teaching philosophy
 
