@@ -5,7 +5,7 @@ title: academic service
 permalink: /service/
 description: Scientific and academic activities.
 nav: true
-nav_order: 5
+nav_order: 4
 ---
 
 ## Editorial and reviewing activities

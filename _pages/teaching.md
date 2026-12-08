@@ -5,7 +5,7 @@ title: teaching
 permalink: /teaching/
 description: Teaching activities and student supervision.
 nav: true
-nav_order: 4
+nav_order: 3
 ---
 
 ## UniCamillus
