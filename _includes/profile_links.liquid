@@ -1,28 +1,49 @@
 {% assign profiles = site.data.socials %}
-{% if profiles.email %}
-  <p>
-    <a href="mailto:{{ profiles.email | escape }}">{{ profiles.email | escape }}</a>
-  </p>
-{% endif %}
-<ul class="profile-links" aria-label="Profile links">
+<ul class="profile-links" role="list" aria-label="Profile links">
   {% if profiles.github_username %}
-    <li><a href="https://github.com/{{ profiles.github_username | url_encode }}">GitHub</a></li>
+    <li>
+      <a href="https://github.com/{{ profiles.github_username | url_encode }}" aria-label="GitHub" title="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+    </li>
   {% endif %}
   {% if profiles.orcid_id %}
-    <li><a href="https://orcid.org/{{ profiles.orcid_id | url_encode }}">ORCID</a></li>
+    <li>
+      <a href="https://orcid.org/{{ profiles.orcid_id | url_encode }}" aria-label="ORCID" title="ORCID">
+        <i class="ai ai-orcid" aria-hidden="true"></i>
+      </a>
+    </li>
   {% endif %}
   {% if profiles.scholar_userid %}
-    <li><a href="https://scholar.google.com/citations?user={{ profiles.scholar_userid | url_encode }}">Google Scholar</a></li>
+    <li>
+      <a
+        href="https://scholar.google.com/citations?user={{ profiles.scholar_userid | url_encode }}"
+        aria-label="Google Scholar"
+        title="Google Scholar"
+      >
+        <i class="ai ai-google-scholar" aria-hidden="true"></i>
+      </a>
+    </li>
   {% endif %}
   {% if profiles.linkedin_username %}
-    <li><a href="https://www.linkedin.com/in/{{ profiles.linkedin_username | url_encode }}">LinkedIn</a></li>
+    <li>
+      <a href="https://www.linkedin.com/in/{{ profiles.linkedin_username | url_encode }}" aria-label="LinkedIn" title="LinkedIn">
+        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+      </a>
+    </li>
   {% endif %}
   {% if profiles.dblp_url %}
-    <li><a href="{{ profiles.dblp_url | escape }}">DBLP</a></li>
+    <li>
+      <a href="{{ profiles.dblp_url | escape }}" aria-label="DBLP" title="DBLP">
+        <i class="ai ai-dblp" aria-hidden="true"></i>
+      </a>
+    </li>
   {% endif %}
   {% if profiles.iris.url %}
     <li>
-      <a href="{{ profiles.iris.url | escape }}">{{ profiles.iris.title | escape }}</a>
+      <a href="{{ profiles.iris.url | escape }}" aria-label="{{ profiles.iris.title | escape }}" title="{{ profiles.iris.title | escape }}">
+        <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+      </a>
     </li>
   {% endif %}
 </ul>
