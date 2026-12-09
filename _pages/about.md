@@ -23,13 +23,11 @@ latest_posts:
   enabled: false
 ---
 
-I am an Associate Professor of Computer Science at UniCamillus – Saint Camillus International University of Health Sciences in Rome, Italy.
+I am an Associate Professor of Computer Science (INFO-01/A) at UniCamillus in Rome, Italy. My research asks how biological perception and cognition can inspire more resilient, human-like neural architectures.
 
-My research focuses on artificial intelligence, deep learning and computer vision. I study how mechanisms of human perception and cognition can inform the design of neural architectures, with applications in medicine and healthcare. I earned my Ph.D. in Computer Science with honours from Sapienza University of Rome with the thesis _Towards Human-like Neural Networks: A Neuroscience Approach_.
+I bring deep learning and computer vision to problems in medicine, physiological signal analysis, and cultural heritage. My aim is to turn complex visual and multimodal data into tools that clinicians and researchers can interpret and use.
 
-I obtained the Italian National Scientific Qualification (_Abilitazione Scientifica Nazionale_, ASN) in 2025. In 2024, I received the Outstanding Paper Award at the ECCV Human-inspired Computer Vision Workshop and was a finalist for the RomeCup Most Promising Researcher in Robotics and AI Award.
-
-My recent work has appeared in _Pattern Recognition_, _Computers in Biology and Medicine_ and _IEEE Access_ (2026), and in _Scientific Data_ (2025) with the Wi-PER81 dataset.
+I earned my Ph.D. in Computer Science with honours from Sapienza University of Rome with the thesis _Towards Human-like Neural Networks: A Neuroscience Approach_.
 
 ## Research interests
 

@@ -1,10 +1,14 @@
 <section aria-labelledby="news">
   <h2 id="news">News</h2>
   <ul class="home-news" role="list">
-    {% assign news = site.news | sort: 'year' | reverse %}
+    {% assign news = site.news | sort: 'path' | reverse %}
     {% for item in news limit: page.announcements.limit %}
       <li>
-        <time datetime="{{ item.year }}">{{ item.year }}</time>
+        {% if item.year %}
+          <span class="home-news-date">{{ item.year }}</span>
+        {% else %}
+          <time class="home-news-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
+        {% endif %}
         <div>{{ item.content | markdownify }}</div>
       </li>
     {% endfor %}

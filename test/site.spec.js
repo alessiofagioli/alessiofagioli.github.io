@@ -160,15 +160,26 @@ test("shows the named portrait and puts email first in the profile icons", async
 test("shows homepage milestones, featured papers and working research links", async ({ page }) => {
   await page.goto("/");
   const news = page.getByRole("region", { name: "News", exact: true });
-  await expect(news.locator("time")).toHaveText(["2026", "2026", "2025", "2025", "2024"]);
+  await expect(news.locator(".home-news-date")).toHaveText(["May 2026", "Mar 2026", "2025", "Aug 2025", "Sep 2024"]);
   const selected = page.getByRole("region", { name: "Selected publications", exact: true });
   await expect(selected.locator("ol.bibliography > li")).toHaveCount(4);
   await expect(selected.locator("abbr.badge")).toHaveCount(4);
   await expect(selected.locator(".preview")).toHaveCount(0);
-  await expect(selected.getByRole("button", { name: "Code", exact: true })).toHaveAttribute("href", "https://github.com/Markz88/WiPER");
-  await expect(selected.getByRole("button", { name: "PDF", exact: true })).toHaveAttribute(
+  await expect(selected.locator("#cascio2025a").getByRole("button", { name: "Code", exact: true })).toHaveAttribute(
+    "href",
+    "https://github.com/Markz88/WiPER"
+  );
+  await expect(selected.locator("#kalashami2026fast").getByRole("button", { name: "Code", exact: true })).toHaveAttribute(
+    "href",
+    "https://github.com/MahsaPourhossein/cardiac-lv-localisation"
+  );
+  await expect(selected.locator("#cascio2025a").getByRole("button", { name: "PDF", exact: true })).toHaveAttribute(
     "href",
     "https://www.nature.com/articles/s41597-025-05804-0.pdf"
+  );
+  await expect(selected.locator("#elgawly2026machine").getByRole("button", { name: "PDF", exact: true })).toHaveAttribute(
+    "href",
+    "https://air.uniud.it/retrieve/9783c932-de51-4ecd-abeb-037efab0e50d/Machine_Learning_for_Multiple_Sclerosis_A_Systematic_Review_of_Data_and_Methodologies.pdf"
   );
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://alessiofagioli.github.io/");
   await expect(page.getByRole("link", { name: "UniCamillus", exact: true })).toHaveAttribute(
