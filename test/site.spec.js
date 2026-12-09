@@ -156,3 +156,33 @@ test("shows the named portrait and puts email first in the profile icons", async
     await expect(links.nth(index)).toHaveAttribute("href", url);
   }
 });
+
+test("shows homepage milestones, featured papers and working research links", async ({ page }) => {
+  await page.goto("/");
+  const news = page.getByRole("region", { name: "News", exact: true });
+  await expect(news.locator("time")).toHaveText(["2026", "2026", "2025", "2025", "2024"]);
+  const selected = page.getByRole("region", { name: "Selected publications", exact: true });
+  await expect(selected.locator("ol.bibliography > li")).toHaveCount(4);
+  await expect(selected.locator("abbr.badge")).toHaveCount(4);
+  await expect(selected.locator(".preview")).toHaveCount(0);
+  await expect(selected.getByRole("button", { name: "Code", exact: true })).toHaveAttribute("href", "https://github.com/Markz88/WiPER");
+  await expect(selected.getByRole("button", { name: "PDF", exact: true })).toHaveAttribute(
+    "href",
+    "https://www.nature.com/articles/s41597-025-05804-0.pdf"
+  );
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://alessiofagioli.github.io/");
+  await expect(page.getByRole("link", { name: "UniCamillus", exact: true })).toHaveAttribute(
+    "href",
+    "https://unicamillus.org/en/lecturers/alessio-fagioli/"
+  );
+
+  const interests = page.locator('.about-copy a[href^="/research/#"]');
+  await expect(interests).toHaveCount(6);
+  const paths = await interests.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  for (const path of paths) {
+    await page.goto(path);
+    const heading = page.locator(path.slice(path.indexOf("#")));
+    await expect(heading).toBeInViewport();
+    await expect(heading.locator("..").getByRole("link")).toHaveAttribute("href", /^\/publications\/#/);
+  }
+});

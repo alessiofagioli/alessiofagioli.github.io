@@ -214,6 +214,29 @@ body {
     scroll-margin-top: 5rem;
   }
 
+  .row > .abbr:not(:has(.preview)) {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 0.375rem;
+
+    &:not(:has(.badge)) {
+      display: none;
+    }
+
+    .badge {
+      max-width: max-content;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.375rem;
+      background: var(--site-panel);
+      color: var(--site-heading);
+    }
+  }
+
+  .row > .abbr:not(:has(.preview)) + [id] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
   .title {
     font-size: 1.0625rem;
     font-weight: 600;
@@ -232,6 +255,30 @@ body {
 
 .discipline-code {
   white-space: nowrap;
+}
+
+.home-news {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.875rem;
+    padding-block: 0.625rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  time {
+    color: var(--site-muted);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+  }
 }
 
 .about-grid {
@@ -454,6 +501,7 @@ body {
 
 .post article .research-card h2 {
   margin-top: 0.875rem;
+  scroll-margin-top: 5rem;
 }
 
 ::highlight(search) {

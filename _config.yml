@@ -6,10 +6,6 @@ title: Alessio Fagioli
 first_name: Alessio
 last_name: Fagioli
 
-contact_note: >
-  Feel free to contact me by email for research collaborations,
-  academic enquiries or thesis opportunities.
-
 description: >
   Alessio Fagioli, Associate Professor of Computer Science at
   UniCamillus. Research in artificial intelligence, deep learning,
@@ -79,9 +75,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: /assets/img/prof_pic.png
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -100,9 +96,7 @@ collections:
   books:
     output: true
   news:
-    defaults:
-      layout: post
-    output: true
+    output: false
   projects:
     output: true
   teachings:
@@ -300,8 +294,9 @@ filtered_bibtex_keywords:
 max_author_limit: # leave blank to always show all authors
 more_authors_animation_delay: 10 # more authors are revealed on click using animation; smaller delay means faster animation
 
-# Enables publication thumbnails. If disabled, none of the publications will display thumbnails, even if specified in the bib entry.
-enable_publication_thumbnails: false
+# The theme uses this switch for venue badges as well as thumbnails.
+# Publications show no thumbnails because the bibliography has no preview fields.
+enable_publication_thumbnails: true
 
 # -----------------------------------------------------------------------------
 # Jekyll Link Attributes

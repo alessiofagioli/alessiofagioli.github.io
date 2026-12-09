@@ -40,11 +40,8 @@ layout: default
     </div>
 
     <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
+    {% if page.announcements.enabled and site.news.size > 0 %}
+      {% include home_news.liquid %}
     {% endif %}
 
     <!-- Latest posts -->
@@ -57,16 +54,11 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
+      <section aria-labelledby="selected-publications">
+        <h2 id="selected-publications">Selected publications</h2>
+        {% include selected_papers.liquid %}
+        <p><a href="{{ '/publications/' | relative_url }}">View all publications</a></p>
+      </section>
     {% endif %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
